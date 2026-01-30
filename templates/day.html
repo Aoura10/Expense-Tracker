@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Day View</title>
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+
+<div class="app">
+
+    <a href="/" class="back">← Back</a>
+
+    <div class="card balance-card">
+        <p>{{ date }}</p>
+        <h1>₹ {{ balance }}</h1>
+    </div>
+
+    <form class="search-form">
+        <input type="text" name="search" placeholder="Search category or reason">
+        <button>Search</button>
+    </form>
+
+    <div class="card list-card">
+        {% for t in transactions %}
+        <div class="txn-row">
+            <div>
+                <div class="txn-category">{{ t[3] }}</div>
+                <div class="txn-note">{{ t[5] }}</div>
+            </div>
+
+            <div class="txn-right">
+                <div class="txn-amount {{ t[2] }}">
+                    {% if t[2] == 'income' %}+{% else %}-{% endif %}
+                    ₹{{ t[4] }}
+                </div>
+
+                <div class="txn-actions">
+                    <a href="/edit/{{ t[0] }}">✏️</a>
+                    <a href="/delete/{{ t[0] }}/{{ date }}">❌</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

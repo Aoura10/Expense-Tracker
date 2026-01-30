@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Summary</title>
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+
+<div class="app">
+
+    <h2>{{ month }}</h2>
+    <h3>Balance ₹ {{ balance }}</h3>
+
+    {% for t in transactions %}
+        <div class="row">
+            <span>{{ t[1] }}</span>
+            <span>{{ t[3] }}</span>
+            <span>₹{{ t[4] }}</span>
+        </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --income: #0ea5a4;
+    --expense: #ef4444;
+
+    --card-bg: #ffffff;
+    --muted-text: #6b7280;
+    --border: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background:
+        radial-gradient(
+            circle at top,
+            #dbe4ff 0%,
+            #eef2ff 40%,
+            #ffffff 100%
+        );
+    color: #1f2937;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            120deg,
+            rgba(99, 102, 241, 0.08),
+            rgba(236, 72, 153, 0.06)
+        );
+    pointer-events: none;
+}
+
+.app {
+    max-width: 480px;
+    margin: auto;
+    padding: 24px 16px 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 28px;
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.06),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.balance-card {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    color: white;
+    text-align: center;
+}
+
+.balance-card p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.balance-card h1 {
+    margin: 10px 0 0;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.summary {
+    display: flex;
+    gap: 14px;
+}
+
+.summary .card {
+    flex: 1;
+    text-align: center;
+    padding: 18px;
+    border-radius: 18px;
+}
+
+.income {
+    color: var(--income);
+    font-weight: 600;
+}
+
+.expense {
+    color: var(--expense);
+    font-weight: 600;
+}
+
+.add-card {
+    background: linear-gradient(180deg, #ffffff, #fafbff);
+}
+
+.add-card h3 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.add-card input,
+.add-card select,
+.add-card textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.add-card textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.add-card input:focus,
+.add-card select:focus,
+.add-card textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+}
+
+.add-card button,
+.search-form button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-card button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    font-size: 16px;
+}
+
+.add-card button:hover,
+.search-form button:hover {
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 14px;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+}
+
+.day-link {
+    display: block;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    background: #f9fafb;
+    text-decoration: none;
+    color: #111827;
+    font-weight: 500;
+}
+
+.day-link:hover {
+    background: #eef2ff;
+}
+
+.list-card {
+    padding-top: 10px;
+}
+
+.txn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.txn-row:last-child {
+    border-bottom: none;
+}
+
+.txn-category {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.txn-note {
+    font-size: 13px;
+    color: var(--muted-text);
+    margin-top: 4px;
+}
+
+.txn-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.txn-amount {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.txn-amount.income {
+    color: var(--income);
+}
+
+.txn-amount.expense {
+    color: var(--expense);
+}
+
+.txn-actions a {
+    text-decoration: none;
+    font-size: 18px;
+    margin-left: 6px;
+}

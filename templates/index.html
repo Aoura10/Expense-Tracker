@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+
+<div class="app">
+
+    <div class="card balance-card">
+        <p>Current Balance</p>
+        <h1>₹ {{ balance }}</h1>
+    </div>
+
+    <div class="summary">
+        <div class="card">
+            <div class="income">Income ₹ {{ income }}</div>
+        </div>
+        <div class="card">
+            <div class="expense">Expense ₹ {{ expense }}</div>
+        </div>
+    </div>
+
+    <div class="card add-card">
+        <h3>Add Transaction</h3>
+
+        <form method="POST">
+            <input type="date" name="date" required>
+
+            <select name="type">
+                <option value="income">income</option>
+                <option value="expense">expense</option>
+            </select>
+
+            <select name="category">
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Rent">Rent</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="text" name="other_category" placeholder="Custom category (if Other)">
+
+            <input type="number" name="amount" placeholder="Amount" required>
+
+            <textarea name="note" placeholder="Reason / Description"></textarea>
+
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Daily Records</h3>
+
+        {% for d in dates %}
+            <a class="day-link" href="/day/{{ d[0] }}">
+                {{ d[0] }}
+            </a>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

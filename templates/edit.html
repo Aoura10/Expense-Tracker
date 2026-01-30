@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Transaction</title>
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+
+<div class="app">
+
+    <a href="/day/{{ t[1] }}" class="back">← Back</a>
+
+    <div class="card add-card">
+        <h3>Edit Transaction</h3>
+
+        <form method="POST">
+            <input type="date" name="date" value="{{ t[1] }}" required>
+
+            <select name="type">
+                <option value="income" {% if t[2] == 'income' %}selected{% endif %}>
+                    income
+                </option>
+                <option value="expense" {% if t[2] == 'expense' %}selected{% endif %}>
+                    expense
+                </option>
+            </select>
+
+            <input type="text" name="category" value="{{ t[3] }}" required>
+
+            <input type="number" name="amount" value="{{ t[4] }}" required>
+
+            <textarea name="note" placeholder="Reason / Description">{{ t[5] }}</textarea>
+
+            <button type="submit">Update</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
